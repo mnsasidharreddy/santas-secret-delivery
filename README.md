@@ -45,3 +45,8 @@ No installation or build step. Download the repository and open `index.html` in 
 - Games by Naga Sasidhar Reddy Munnam
 - SRM University AP and UIC logos belong to their owners
 - Gift image and SVG drawings: created for this project with Claude AI
+
+## License
+This project's code is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+The SRM University AP and UIC logos, and any third-party images or GIFs, belong to their respective owners and are not covered by this license.
