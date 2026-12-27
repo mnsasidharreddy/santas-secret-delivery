@@ -1,0 +1,119 @@
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;font:600 16px Nunito,sans-serif;color:#fff;background:#14204a}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+header{position:fixed;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+header img{height:52px;background:#fff;border-radius:12px;padding:5px;box-shadow:0 0 14px #ffd36b}
+#bulbs{flex:1;display:flex;justify-content:space-around;overflow:hidden;border-top:2px solid #1f6b52;height:20px}
+#bulbs i{width:10px;height:15px;border-radius:50%;background:currentColor;box-shadow:0 0 12px 3px currentColor;animation:tw 1.2s infinite alternate}
+@keyframes tw{to{opacity:.25}}
+#hud{position:fixed;top:70px;width:100%;text-align:center;font-weight:800;text-shadow:0 2px 6px #000;pointer-events:none}
+#ui{position:fixed;inset:70px 8px 8px;display:flex;justify-content:center;align-items:center;pointer-events:none}
+.card{pointer-events:auto;max-width:760px;max-height:100%;overflow:auto;text-align:center;padding:18px 24px;border-radius:22px;background:#0d153880;border:1px solid #ffffff66;backdrop-filter:blur(8px);box-shadow:0 12px 40px #0008}
+.hint{align-self:flex-end;padding:8px 16px}
+h1,h2{font-family:'Mountains of Christmas',cursive;color:#ffd36b;margin:4px 0 10px;text-shadow:0 0 16px #c2334d}
+h1{font-size:clamp(2.2rem,7vw,4rem)}
+button{font:800 1rem Nunito,sans-serif;color:#fff;margin:6px;padding:12px 24px;cursor:pointer;border-radius:30px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(0,0,0,.3);text-shadow:0 1px 4px #000}
+button:hover{filter:brightness(1.2)}
+button:focus-visible,input:focus-visible{outline:3px solid #ffd36b}
+input{font:inherit;padding:11px;border-radius:30px;border:2px solid #ffd36b;text-align:center;max-width:100%}
+.left{text-align:left;line-height:1.6}
+.kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;min-width:min(700px,85vw)}
+.kid{background:#fff;color:#14204a;border-radius:14px;padding:6px;font-size:.85rem}
+.kid svg{width:90px;height:100px}
+.kid.sad{background:#cfd8ea}
+.grid{display:grid;gap:6px;width:min(340px,75vw,48vh);margin:auto}
+.cell{margin:0;padding:0;aspect-ratio:1;border-radius:14px;font-size:clamp(1.2rem,5vw,1.8rem)}
+.wide{width:min(660px,96vw)}
+.room{border-radius:14px;overflow:hidden}
+.room svg{display:block;width:100%}
+.obj{cursor:pointer;outline:none}
+.obj:hover,.obj:focus,.obj.seen{filter:drop-shadow(0 0 8px #ffd36b)}
+.wide{width:min(880px,96vw);max-width:96vw;background:#0d1538e6}
+#clock{position:fixed;right:12px;top:72px;width:84px;text-align:center;font-size:.75rem;text-shadow:0 1px 4px #000;z-index:2}
+.morning #bulbs i{animation:none;opacity:.2;box-shadow:none}
+.village{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:4px;padding:10px;border-bottom:14px solid #eef4ff;border-radius:14px}
+.home,.gift{display:flex;flex-direction:column;align-items:center;border-radius:14px;padding:8px}
+.home svg{width:105px}.home:disabled{opacity:.45;cursor:default}
+.santa{width:64px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.gift{margin:2px;padding:6px}.gift svg{width:54px;height:54px}.chosen{border:3px solid #ffd36b}
+.bedroom{display:flex;gap:10px;flex-wrap:wrap}
+.bedroom .room{flex:3 1 300px}.bedroom aside{flex:1 1 130px;background:#fff6da;color:#14204a;border-radius:10px;padding:8px}
+.bedroom select{max-width:100%;font:inherit}
+.drop{opacity:.95}
+.kid svg{display:block;margin:auto}
+header img{height:84px;padding:7px}
+nav{position:fixed;top:34px;width:100%;display:flex;justify-content:center;pointer-events:none}
+nav button{pointer-events:auto;padding:8px 16px}
+#ui{inset:104px 8px 8px}
+#clock{top:100px;width:100px}
+#help{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:5}
+#help:not(:empty){pointer-events:auto;background:#0008}
+button{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(120deg,#ffffff55,#ffffff08 35%,#ffffff05 65%,#ffffff33);backdrop-filter:blur(6px) saturate(200%);border-color:#ffffff66;box-shadow:inset 1px 1px 1px #fffc,inset -1px -1px 1px #fff7,inset 0 0 18px #ffffff22,0 8px 24px #0006}
+button::after{content:"";position:absolute;z-index:-1;left:var(--mx,50%);top:var(--my,50%);width:280%;aspect-ratio:1;translate:-50% -50%;scale:0;background:#07050c;border-radius:42% 58% 45% 55%/56% 43% 57% 44%;transition:scale .5s}
+button:hover:not(:disabled)::after,button:focus-visible::after{scale:1;animation:goo 2.5s linear infinite}
+@keyframes goo{to{rotate:360deg}}
+.grid{width:min(380px,80vw,55vh);grid-template-columns:repeat(5,1fr);gap:3px}
+.tile{margin:0;padding:3px;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle at 30% 25%,#fff,#dbe8f7 60%,#b9cde6);box-shadow:inset 0 -4px 6px #7d9bc055}
+.tile::after{display:none}
+.tile svg{width:100%;height:100%}
+.room svg{touch-action:none}
+body:not(.playing) nav{display:none}
+.home svg{width:130px}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+button{border:0;box-shadow:inset 0 1px 1px #fffc,inset 0 0 18px #ffffff22,0 0 14px #ffd36b88,0 8px 22px #0006}
+button::after{display:none}
+button::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:repeating-conic-gradient(from var(--a),#ff4d5e 0 15deg,#fff2 15deg 30deg,#ffd36b 30deg 45deg,#fff2 45deg 60deg,#4dff9a 60deg 75deg,#fff2 75deg 90deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ring 3s linear infinite;pointer-events:none}
+@keyframes ring{to{--a:360deg}}
+button:hover:not(:disabled){box-shadow:inset 0 0 20px #fff6,0 0 28px #ffd36b;filter:brightness(1.2)}
+.tile::before,.piece::before,.bulb::before,button:disabled::before{display:none}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:4px;width:min(760px,86vw)}
+.games button{margin:5px;padding:18px 8px}
+.play{position:static;display:block;width:min(600px,100%,75vh);height:auto;margin:auto;border-radius:14px;touch-action:none}
+.bulbs{display:grid;grid-template-columns:1fr 1fr;gap:18px;justify-content:center;width:240px;margin:auto}
+.bulb{margin:0;height:110px;border-radius:50%;background:var(--c);opacity:.35}
+.bulb.on{opacity:1;box-shadow:0 0 40px var(--c)}
+.cards{display:grid;grid-template-columns:repeat(4,80px);gap:8px;justify-content:center}
+.mem{margin:0;height:80px;border-radius:14px;padding:8px}
+.mem:empty{background:linear-gradient(135deg,#c2334d,#1f6b52)}
+.mem svg{width:100%;height:100%}
+.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;width:min(600px,100%,100vh);margin:auto}
+.piece{margin:0;padding:0;aspect-ratio:16/9;border-radius:6px;background:url(assets/campus.jpg);background-size:300% 300%}
+.piece.chosen{outline:4px solid #ffd36b}
+.full{width:min(600px,100%)}
+button::before{display:none}
+button.lit{overflow:visible;margin:11px;background:linear-gradient(#ffffff38,#ffffff0d);box-shadow:inset 0 1px 2px #fffb,0 8px 20px #0006}
+button.lit:hover{box-shadow:inset 0 0 18px #fff7,0 0 22px #ffd36b}
+.wrap{position:absolute;inset:-3px;width:calc(100% + 6px);height:calc(100% + 6px);overflow:visible;pointer-events:none}
+.wrap rect{width:100%;height:100%;rx:24px;fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:.1 36;animation:tw 1.4s infinite alternate}
+.wrap .wire{stroke:#1f6b52;stroke-width:2;stroke-dasharray:none;animation:none}
+.games{grid-template-columns:repeat(5,1fr);width:min(850px,90vw)}
+.games button{margin:10px 6px}
+@media(max-width:700px){.games{grid-template-columns:repeat(2,1fr)}}
+input{width:min(320px,100%)}
+.cards{grid-template-columns:repeat(var(--cols,4),min(76px,12vw,11vh))}
+.mem{height:min(76px,12vw,11vh)}
+.room svg{width:auto;max-width:100%;height:min(300px,42vh);margin:auto}
+.wrap{display:none}
+button::before{display:block;content:"";position:absolute;inset:-3px;border-radius:inherit;padding:4px;opacity:0;transition:opacity .3s;animation:ring 9s linear infinite}
+button:hover:not(:disabled)::before,button:focus-visible::before{opacity:1}
+.tile::before,.piece::before,.bulb::before,button:disabled::before{display:none}
+button.lit{box-shadow:inset 0 1px 2px #fffb,0 8px 20px #0006}
+.stage{position:relative;width:min(600px,100%,75vh);margin:auto}
+.stage .play{width:100%}
+.sprite{position:absolute;translate:-50% -50%;pointer-events:none}
+.piece{transition:transform .25s,box-shadow .25s}
+.piece.chosen{transform:translateY(-12px) scale(1.07);box-shadow:0 18px 22px #000b;z-index:2;outline:2px solid #ffd36b}
+.piece.land{animation:land .35s ease-out}
+@keyframes land{from{transform:translateY(-12px) scale(1.07);box-shadow:0 18px 22px #000b}}
+.card{overflow-x:hidden}
+button::before{inset:0;padding:6px}
+button:hover:not(:disabled){box-shadow:inset 0 0 14px #fff6,0 0 16px 4px #ffd36baa,0 0 36px 8px #ff4d5e66}
+.games{grid-template-columns:repeat(5,1fr);width:min(900px,90vw)}
+.games button{height:66px;margin:8px 4px;padding:0 4px;font-size:.88rem;white-space:nowrap}
+@media(max-width:900px){.games{grid-template-columns:repeat(2,1fr)}}
+.games{width:min(830px,86vw);grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:900px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+button::before{padding:4px}
+button:hover:not(:disabled){box-shadow:inset 0 0 12px #fff5,0 0 12px 2px #ffd36b88}
+.stage{overflow:hidden}
